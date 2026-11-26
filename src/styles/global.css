@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import '@fontsource-variable/arimo';
+@import '@fontsource/arsenal';
+@import '@fontsource/poppins';
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 90%;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 80%;
+    } 
+  }
+}
+
+@theme {
+  --font-heading: "Arimo", sans-serif;
+  --font-body: "Poppins", sans-serif;
+
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-coral: #ff7a7a;
+  --color-mint: #9fe8d6;
+  --color-sky: #a6d8f7;
+}

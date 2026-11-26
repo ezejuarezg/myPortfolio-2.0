@@ -63,7 +63,7 @@ function Highlight({ children }: { children: string }) {
         aria-hidden="true"
         viewBox="0 0 300 80"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible"
+        className="pointer-events-none absolute -inset-x-4 -inset-y-4 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible"
       >
         <motion.path
           d="M8 40 C 30 6, 260 6, 292 40 C 300 60, 280 76, 150 76 C 40 76, 4 60, 8 40 Z"
@@ -86,7 +86,7 @@ function Squiggle({ children }: { children: string }) {
         aria-hidden="true"
         viewBox="0 0 200 10"
         preserveAspectRatio="none"
-        className="absolute -bottom-2 left-0 h-2 w-full"
+        className="absolute -bottom-1 left-0 h-2 w-full"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 1, delay: 0.8, ease }}
@@ -110,7 +110,12 @@ type WindowControlsProps = {
   closeLabel?: string;
 };
 
-function WindowControls({ onClose, onMinimize, onMaximize, closeLabel = "Cerrar" }: WindowControlsProps) {
+function WindowControls({
+  onClose,
+  onMinimize,
+  onMaximize,
+  closeLabel = "Cerrar",
+}: WindowControlsProps) {
   const dot = "flex size-4 items-center justify-center rounded-full";
   return (
     <div className="ml-auto flex items-center gap-2">
@@ -121,7 +126,14 @@ function WindowControls({ onClose, onMinimize, onMaximize, closeLabel = "Cerrar"
         title="Minimizar"
         className={`${dot} bg-[#ffbd2e] text-[#9a6700]`}
       >
-        <svg viewBox="0 0 12 12" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <svg
+          viewBox="0 0 12 12"
+          className="size-2.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        >
           <line x1="3" y1="6" x2="9" y2="6" />
         </svg>
       </button>
@@ -132,7 +144,13 @@ function WindowControls({ onClose, onMinimize, onMaximize, closeLabel = "Cerrar"
         title="Pantalla completa"
         className={`${dot} bg-[#28c840] text-[#0f6b1f]`}
       >
-        <svg viewBox="0 0 12 12" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.2">
+        <svg
+          viewBox="0 0 12 12"
+          className="size-2.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        >
           <rect x="3" y="3" width="6" height="6" rx="1" />
         </svg>
       </button>
@@ -143,7 +161,14 @@ function WindowControls({ onClose, onMinimize, onMaximize, closeLabel = "Cerrar"
         title={closeLabel}
         className={`${dot} bg-[#ff5f57] text-[#8a1f19]`}
       >
-        <svg viewBox="0 0 12 12" className="size-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <svg
+          viewBox="0 0 12 12"
+          className="size-2.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        >
           <path d="M3.5 3.5L8.5 8.5M8.5 3.5L3.5 8.5" />
         </svg>
       </button>
@@ -168,7 +193,13 @@ function Illustration() {
   );
 }
 
-function ProjectsModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+function ProjectsModal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
   const modalRef = useRef<HTMLDivElement>(null);
   const [minimized, setMinimized] = useState(false);
 
@@ -213,7 +244,9 @@ function ProjectsModal({ open, onClose }: { open: boolean; onClose: () => void }
             className="flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-paper shadow-2xl"
           >
             <div className="flex items-center gap-2 border-b border-black/10 bg-neutral-200 px-4 py-3">
-              <span className="font-heading text-sm font-bold">{site.viewWorksLabel}</span>
+              <span className="font-heading text-sm font-bold">
+                {site.viewWorksLabel}
+              </span>
               <WindowControls
                 closeLabel="Cerrar trabajos"
                 onClose={onClose}
@@ -241,17 +274,32 @@ function ProjectsModal({ open, onClose }: { open: boolean; onClose: () => void }
                       target="_blank"
                       rel="noreferrer"
                       whileHover={{ y: -6 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className="flex h-full min-h-64 flex-col justify-between rounded-2xl p-6 text-ink"
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 20,
+                      }}
+                      className="relative flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper"
                       style={{ backgroundColor: project.color }}
                     >
-                      <div>
-                        <h3 className="font-heading text-2xl font-bold">{project.title}</h3>
-                        <p className="mt-2 font-body text-sm md:text-base">{project.description}</p>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="relative">
+                        <h3 className="font-heading text-2xl font-bold">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 font-body text-sm md:text-base">
+                          {project.description}
+                        </p>
+                        <span className="mt-6 block font-body text-xs uppercase tracking-[0.2em]">
+                          Ver proyecto →
+                        </span>
                       </div>
-                      <span className="mt-8 font-body text-xs uppercase tracking-[0.2em]">
-                        Ver proyecto →
-                      </span>
                     </motion.a>
                   </motion.li>
                 ))}
@@ -323,7 +371,10 @@ export default function Portfolio() {
                 className="flex min-h-140 flex-col bg-paper px-6 py-8 md:px-14 md:py-12"
               >
                 <header className="flex items-center justify-between">
-                  <motion.h1 variants={fadeUp} className="font-heading text-xl font-bold md:text-2xl">
+                  <motion.h1
+                    variants={fadeUp}
+                    className="font-heading text-xl font-bold md:text-2xl"
+                  >
                     {site.name}
                   </motion.h1>
                   <motion.div variants={fadeUp} className="ml-auto">
@@ -343,7 +394,7 @@ export default function Portfolio() {
                   <div className="relative">
                     <motion.h2
                       variants={fadeUp}
-                      className="font-heading text-3xl font-bold leading-[1.35] md:text-[2.6rem]"
+                      className="font-heading text-3xl font-bold leading-[1.40] md:text-[2.6rem]"
                     >
                       {site.intro} <Highlight>{site.highlight}</Highlight>
                       <br />

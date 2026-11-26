@@ -22,23 +22,26 @@ export const site = {
   photo: "./img/photo.webp",
   photoAlt: "Retrato de Ezequiel Juarez",
   viewWorksLabel: "Ver trabajos",
-  projects: [
+    projects: [
     {
       title: "Proyecto 1",
       description: "Descripción breve del trabajo y las tecnologías usadas.",
       url: "#",
+      image: "./img/proyecto-1.webp",
       color: "#a6d8f7",
     },
     {
       title: "Proyecto 2",
       description: "Descripción breve del trabajo y las tecnologías usadas.",
       url: "#",
+      image: "./img/proyecto-2.webp",
       color: "#9fe8d6",
     },
     {
       title: "Proyecto 3",
       description: "Descripción breve del trabajo y las tecnologías usadas.",
       url: "#",
+      image: "./img/proyecto-3.webp",
       color: "#ff7a7a",
     },
   ],

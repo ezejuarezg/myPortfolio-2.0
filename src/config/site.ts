@@ -22,27 +22,38 @@ export const site = {
   photo: "./img/photo.webp",
   photoAlt: "Retrato de Ezequiel Juarez",
   viewWorksLabel: "Ver trabajos",
-    projects: [
+      projects: [
     {
-      title: "Proyecto 1",
-      description: "Descripción breve del trabajo y las tecnologías usadas.",
-      url: "#",
-      image: "./img/proyecto-1.webp",
-      color: "#a6d8f7",
+      title: "Timer Web",
+      description:
+        "Una herramienta diseñada para administrar tiempos de trabajo y descanso mediante temporizadores predefinidos.",
+      image: "/img/timer-web.webp",
+      alt: "Captura del proyecto Timer Web",
+      href: "https://webtimer20.vercel.app/",
+      repo: "https://github.com/ezejuarezg/WebTimer",
+      type: "Aplicación web",
+      technologies: ["Astro", "React", "TypeScript", "Tailwind CSS"],
+      features: [
+        "Temporizadores configurables.",
+        "Interfaz sencilla y responsive.",
+        "Controles de inicio y reinicio.",
+      ],
     },
     {
-      title: "Proyecto 2",
-      description: "Descripción breve del trabajo y las tecnologías usadas.",
-      url: "#",
-      image: "./img/proyecto-2.webp",
-      color: "#9fe8d6",
-    },
-    {
-      title: "Proyecto 3",
-      description: "Descripción breve del trabajo y las tecnologías usadas.",
-      url: "#",
-      image: "./img/proyecto-3.webp",
-      color: "#ff7a7a",
+      title: "One Warrior",
+      description:
+        "Sitio web para una academia de Kickboxing, Muay Thai y Musculación en Chascomús, con entrenamiento personalizado y contacto directo por WhatsApp.",
+      image: "/img/one-warrior.webp",
+      alt: "Captura del sitio One Warrior",
+      href: "https://onewarriors.vercel.app/",
+      repo: "https://github.com/ezejuarezg/oneWarriors",
+      type: "Landing page",
+      technologies: ["Astro", "React", "Tailwind CSS", "TypeScript", "Motion"],
+      features: [
+        "Clases de Kickboxing, Muay Thai y musculación.",
+        "Preguntas frecuentes y contacto directo por WhatsApp.",
+        "Diseño responsive pensado para celular.",
+      ],
     },
   ],
 } as const;

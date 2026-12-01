@@ -4,8 +4,9 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { site } from "../config/site";
+
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -182,133 +183,14 @@ function Illustration() {
       initial={{ opacity: 0, x: 30 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 1, ease, delay: 0.4 }}
-      className="relative ml-auto aspect-square w-full max-w-sm"
+      className="relative mx-auto aspect-square w-3/5 max-w-65 sm:w-2/3 md:mx-0 md:ml-auto md:w-full md:max-w-sm"
     >
       <img
         src={site.photo}
         alt={site.photoAlt}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-cover rounded-xl"
       />
     </motion.div>
-  );
-}
-
-function ProjectsModal({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
-  const modalRef = useRef<HTMLDivElement>(null);
-  const [minimized, setMinimized] = useState(false);
-
-  useEffect(() => {
-    if (!open) {
-      setMinimized(false);
-      return;
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          key="overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Trabajos"
-          onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm md:p-8"
-        >
-          <motion.div
-            ref={modalRef}
-            onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 40, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.97 }}
-            transition={{ duration: 0.45, ease }}
-            className="flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-paper shadow-2xl"
-          >
-            <div className="flex items-center gap-2 border-b border-black/10 bg-neutral-200 px-4 py-3">
-              <span className="font-heading text-sm font-bold">
-                {site.viewWorksLabel}
-              </span>
-              <WindowControls
-                closeLabel="Cerrar trabajos"
-                onClose={onClose}
-                onMinimize={() => setMinimized((v) => !v)}
-                onMaximize={() => toggleFullscreen(modalRef.current)}
-              />
-            </div>
-
-            <motion.div
-              initial={false}
-              animate={{ height: minimized ? 0 : "auto" }}
-              transition={{ duration: 0.4, ease }}
-              className="min-h-0 overflow-hidden"
-            >
-              <motion.ul
-                variants={cardsStagger}
-                initial="hidden"
-                animate="show"
-                className="grid gap-4 overflow-y-auto p-4 md:grid-cols-3 md:p-8"
-              >
-                {site.projects.map((project) => (
-                  <motion.li key={project.title} variants={cardIn}>
-                    <motion.a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      whileHover={{ y: -6 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 20,
-                      }}
-                      className="relative flex h-full min-h-64 flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper"
-                      style={{ backgroundColor: project.color }}
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent" />
-                      <div className="relative">
-                        <h3 className="font-heading text-2xl font-bold">
-                          {project.title}
-                        </h3>
-                        <p className="mt-2 font-body text-sm md:text-base">
-                          {project.description}
-                        </p>
-                        <span className="mt-6 block font-body text-xs uppercase tracking-[0.2em]">
-                          Ver proyecto →
-                        </span>
-                      </div>
-                    </motion.a>
-                  </motion.li>
-                ))}
-              </motion.ul>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
   );
 }
 
@@ -325,7 +207,7 @@ export default function Portfolio() {
   const enter = reduce ? false : "hidden";
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-paper p-4 md:p-10">
+    <main className="flex min-h-dvh items-center justify-center bg-paper p-3 sm:p-4 md:p-10">
       <AnimatePresence mode="wait">
         {closed ? (
           <motion.button
@@ -368,47 +250,47 @@ export default function Portfolio() {
                 initial={enter}
                 animate="show"
                 variants={stagger}
-                className="flex min-h-140 flex-col bg-paper px-6 py-8 md:px-14 md:py-12"
+                className="flex flex-col bg-paper px-5 py-6 sm:px-8 md:min-h-140 md:px-14 md:py-12"
               >
-                <header className="flex items-center justify-between">
+                <header className="flex items-center justify-between gap-3">
                   <motion.h1
                     variants={fadeUp}
-                    className="font-heading text-xl font-bold md:text-2xl"
+                    className="font-heading text-base font-bold sm:text-xl md:text-2xl"
                   >
                     {site.name}
                   </motion.h1>
-                  <motion.div variants={fadeUp} className="ml-auto">
+                  <motion.div variants={fadeUp} className="ml-auto shrink-0">
                     <motion.button
                       type="button"
                       onClick={() => setOpen(true)}
-                      whileHover={reduce ? undefined : { scale: 1.05 }}
+                      whileHover={reduce ? undefined : { scale: 1.01 }}
                       whileTap={{ scale: 0.95 }}
-                      className="rounded-full border border-neutral-300 px-4 py-1.5 font-body text-sm transition-colors hover:bg-ink hover:text-paper"
+                      className="rounded-full border border-neutral-700 px-3 py-1.5 font-body text-xs transition-colors hover:bg-ink/3 hover:text-black sm:px-4 sm:text-sm"
                     >
                       {site.viewWorksLabel}
                     </motion.button>
                   </motion.div>
                 </header>
 
-                <div className="grid flex-1 grid-cols-1 items-center gap-10 md:grid-cols-2">
+                <div className="mt-8 grid flex-1 grid-cols-1 items-center gap-8 md:mt-0 md:grid-cols-2 md:gap-10">
                   <div className="relative">
                     <motion.h2
                       variants={fadeUp}
-                      className="font-heading text-3xl font-bold leading-[1.40] md:text-[2.6rem]"
+                      className="font-heading text-2xl font-bold leading-[1.4] sm:text-3xl md:text-[2.6rem]"
                     >
                       {site.intro} <Highlight>{site.highlight}</Highlight>
-                      <br />
+                      <br className="hidden md:block" />
                       {site.rest}{" "}
-                      <span className="whitespace-nowrap">
+                      <span className="md:whitespace-nowrap">
                         {site.between} <Squiggle>{site.highlight2}</Squiggle>
                       </span>
-                      <br />
+                      <br className="hidden md:block" />
                       {site.tail}
                     </motion.h2>
 
                     <motion.p
                       variants={fadeUp}
-                      className="mt-6 max-w-md font-body text-sm leading-relaxed text-neutral-600 md:text-base"
+                      className="mt-5 max-w-md font-body text-sm leading-relaxed text-neutral-600 md:mt-6 md:text-base"
                     >
                       {site.links.prefix}
                       {site.links.middle}{" "}
@@ -463,7 +345,6 @@ export default function Portfolio() {
         )}
       </AnimatePresence>
 
-      <ProjectsModal open={open} onClose={closeModal} />
     </main>
   );
 }

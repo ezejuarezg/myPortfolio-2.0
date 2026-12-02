@@ -1,23 +1,49 @@
 ---
 import "../styles/global.css";
 interface Props {
-  pageTitle: string;  
+  pageTitle: string;
 }
 
 const { pageTitle } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width,  initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{pageTitle}</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="es_AR">
+  <head>
+    <link rel="canonical" href="https://ezequieljuarez.vercel.app/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta property="og:title" content={pageTitle} />
+    <meta
+      property="og:description"
+      content="Explora mis proyectos y descubre mi trabajo como desarrollador."
+    />
+    <meta
+      property="og:image"
+      content="https://ezequieljuarez.vercel.app/img/website.png"
+    />
+    <meta property="og:url" content="https://ezequieljuarez.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ezequiel Juarez" />
+    <meta name="generator" content={Astro.generator} />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/img/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <link rel="shortcut icon" href="/img/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/img/apple-touch-icon.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="Portfolio" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>

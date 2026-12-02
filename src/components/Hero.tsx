@@ -4,11 +4,12 @@ import {
   useReducedMotion,
   type Variants,
 } from "motion/react";
-import { useRef, useState, type MouseEvent } from "react";
+import { useCallback, useRef, useState, type MouseEvent } from "react";
 import { site } from "../config/site";
-
+import ProjectsModal from "./ProjectsModal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+const ICON_CDN = "https://cdn.jsdelivr.net/npm/simple-icons@11/icons";
 
 type LinkEvent = MouseEvent<HTMLAnchorElement>;
 
@@ -33,27 +34,17 @@ function toggleFullscreen(el: HTMLElement | null) {
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
 };
 
 const drawIn: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   show: { pathLength: 1, opacity: 1, transition: { duration: 0.9, ease } },
-};
-
-const cardsStagger: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } },
-};
-
-const cardIn: Variants = {
-  hidden: { opacity: 0, y: 24, scale: 0.97 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease } },
 };
 
 function Highlight({ children }: { children: string }) {
@@ -64,7 +55,7 @@ function Highlight({ children }: { children: string }) {
         aria-hidden="true"
         viewBox="0 0 300 80"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute -inset-x-4 -inset-y-4 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible"
+        className="pointer-events-none absolute -inset-x-3 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] overflow-visible sm:-inset-x-4 sm:-inset-y-4 sm:w-[calc(100%+2rem)]"
       >
         <motion.path
           d="M8 40 C 30 6, 260 6, 292 40 C 300 60, 280 76, 150 76 C 40 76, 4 60, 8 40 Z"
@@ -183,13 +174,71 @@ function Illustration() {
       initial={{ opacity: 0, x: 30 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 1, ease, delay: 0.4 }}
-      className="relative mx-auto aspect-square w-3/5 max-w-65 sm:w-2/3 md:mx-0 md:ml-auto md:w-full md:max-w-sm"
+      className="relative mx-auto aspect-square w-3/5 max-w-60 sm:w-2/3 md:mx-0 md:ml-auto md:w-full md:max-w-sm"
     >
       <img
         src={site.photo}
         alt={site.photoAlt}
-        className="h-full w-full object-cover rounded-xl"
+        className="h-full w-full rounded-xl object-cover"
       />
+    </motion.div>
+  );
+}
+
+type Social = {
+  label: string;
+  icon: string;
+  href: string;
+  external?: boolean;
+  onClick?: (e: LinkEvent) => void;
+};
+
+const socials: Social[] = [
+  {
+    label: "Instagram",
+    icon: "instagram",
+    href: site.instagramUrl,
+    external: true,
+  },
+  {
+    label: "GitHub",
+    icon: "github",
+    href: site.githubUrl,
+    external: true,
+  },
+  {
+    label: "WhatsApp",
+    icon: "whatsapp",
+    href: "#",
+    onClick: openWhatsapp,
+  },
+];
+
+function SocialLinks() {
+  return (
+    <motion.div variants={fadeUp} className="mt-5 flex gap-2.5 sm:mt-6 sm:gap-3">
+      {socials.map((s) => (
+        <motion.a
+          key={s.label}
+          href={s.href}
+          onClick={s.onClick}
+          target={s.external ? "_blank" : undefined}
+          rel={s.external ? "noreferrer" : undefined}
+          aria-label={s.label}
+          title={s.label}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.95 }}
+          className="flex size-10 items-center justify-center rounded-full bg-neutral-200 transition-colors hover:bg-neutral-300 sm:size-11"
+        >
+          <img
+            src={`${ICON_CDN}/${s.icon}.svg`}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="size-5"
+          />
+        </motion.a>
+      ))}
     </motion.div>
   );
 }
@@ -203,7 +252,7 @@ export default function Portfolio() {
   const [closed, setClosed] = useState(false);
   const [minimized, setMinimized] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const closeModal = () => setOpen(false);
+  const closeProjects = useCallback(() => setOpen(false), []);
   const enter = reduce ? false : "hidden";
 
   return (
@@ -218,7 +267,7 @@ export default function Portfolio() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3, ease }}
-            className="rounded-full bg-paper px-6 py-3 font-body text-sm shadow-lg transition-colors hover:bg-ink hover:text-paper"
+            className="rounded-full bg-paper px-6 py-3 font-body text-sm text-ink shadow-lg transition-colors hover:bg-ink hover:text-paper"
           >
             Mostrar portfolio
           </motion.button>
@@ -226,13 +275,13 @@ export default function Portfolio() {
           <motion.div
             key="card"
             ref={cardRef}
-            initial={{ opacity: 0, y: 30, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.9, ease }}
-            className="w-full max-w-5xl overflow-hidden rounded-xl bg-paper shadow-2xl shadow-sky-900/20"
+            transition={{ duration: 0.8, ease }}
+            className="w-full max-w-5xl overflow-hidden rounded-xl bg-paper shadow-xl shadow-sky-900/20"
           >
-            <div className="flex items-center gap-2 border-b border-black/10 bg-neutral-200 px-4 py-3">
+            <div className="flex items-center gap-2 border-b border-black/10 bg-neutral-200 px-3 py-3 sm:px-4 sm:py-3">
               <WindowControls
                 onClose={() => setClosed(true)}
                 onMinimize={() => setMinimized((v) => !v)}
@@ -241,42 +290,43 @@ export default function Portfolio() {
             </div>
 
             <motion.div
-              initial={{ height: "auto" }}
-              animate={{ height: minimized ? 0 : "auto" }}
-              transition={{ duration: 0.4, ease }}
-              className="overflow-hidden"
+              initial={false}
+              animate={{ opacity: minimized ? 0 : 1 }}
+              transition={{ duration: 0.3 }}
+              className={minimized ? "pointer-events-none" : ""}
             >
               <motion.div
                 initial={enter}
                 animate="show"
                 variants={stagger}
-                className="flex flex-col bg-paper px-5 py-6 sm:px-8 md:min-h-140 md:px-14 md:py-12"
+                className="flex flex-col bg-paper px-4 py-6 sm:px-8 md:min-h-140 md:px-14 md:py-12"
               >
                 <header className="flex items-center justify-between gap-3">
                   <motion.h1
                     variants={fadeUp}
-                    className="font-heading text-base font-bold sm:text-xl md:text-2xl"
+                    className="font-heading text-base font-bold text-ink sm:text-xl md:text-2xl"
                   >
                     {site.name}
                   </motion.h1>
                   <motion.div variants={fadeUp} className="ml-auto shrink-0">
-                    <motion.button
-                      type="button"
-                      onClick={() => setOpen(true)}
-                      whileHover={reduce ? undefined : { scale: 1.01 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="rounded-full border border-neutral-700 px-3 py-1.5 font-body text-xs transition-colors hover:bg-ink/3 hover:text-black sm:px-4 sm:text-sm"
-                    >
-                      {site.viewWorksLabel}
-                    </motion.button>
+                    <div className="inline-flex rounded-full bg-neutral-200 p-1.5">
+                      <motion.button
+                        type="button"
+                        onClick={() => setOpen(true)}
+                        whileTap={{ scale: 0.97 }}
+                        className="rounded-full bg-paper px-3 py-1.5 font-body text-xs text-ink shadow-sm transition-shadow hover:shadow-md sm:px-4 sm:text-sm"
+                      >
+                        {site.viewWorksLabel}
+                      </motion.button>
+                    </div>
                   </motion.div>
                 </header>
 
-                <div className="mt-8 grid flex-1 grid-cols-1 items-center gap-8 md:mt-0 md:grid-cols-2 md:gap-10">
+                <div className="mt-6 grid flex-1 grid-cols-1 items-center gap-6 sm:mt-8 md:mt-0 md:grid-cols-2 md:gap-10">
                   <div className="relative">
                     <motion.h2
                       variants={fadeUp}
-                      className="font-heading text-2xl font-bold leading-[1.4] sm:text-3xl md:text-[2.6rem]"
+                      className="font-heading text-xl font-bold leading-[1.4] text-ink sm:text-3xl md:text-[2.6rem]"
                     >
                       {site.intro} <Highlight>{site.highlight}</Highlight>
                       <br className="hidden md:block" />
@@ -290,7 +340,7 @@ export default function Portfolio() {
 
                     <motion.p
                       variants={fadeUp}
-                      className="mt-5 max-w-md font-body text-sm leading-relaxed text-neutral-600 md:mt-6 md:text-base"
+                      className="mt-4 max-w-md font-body text-sm leading-relaxed text-neutral-600 md:mt-6 md:text-base"
                     >
                       {site.links.prefix}
                       {site.links.middle}{" "}
@@ -333,6 +383,8 @@ export default function Portfolio() {
                       </motion.a>{" "}
                       y, {site.links.suffix}
                     </motion.p>
+
+                    <SocialLinks />
                   </div>
 
                   <div className="relative">
@@ -345,6 +397,7 @@ export default function Portfolio() {
         )}
       </AnimatePresence>
 
+      <ProjectsModal open={open} onClose={closeProjects} />
     </main>
   );
 }

@@ -1,0 +1,16 @@
+# Ezequiel Juarez - Portafolio Profesional
+
+> Portafolio web y perfil profesional de Ezequiel Juarez, Desarrollador Web. Este documento sirve como guía rápida para modelos de lenguaje (LLMs) y agentes de IA.
+
+## Información Principal
+- [Sobre mí](./src/pages/about.astro): Resumen de mi perfil profesional, habilidades técnicas y experiencia.
+- [Proyectos](./src/pages/index.astro): Galería de proyectos desarrollados, repositorios de código y tecnologías utilizadas.
+- [Contacto](./src/pages/about.astro): Enlaces a redes profesionales, correo electrónico y canales de comunicación.
+
+## Habilidades Técnicas Destacadas
+- Frontend: HTML, CSS, JavaScript (React / Next.js)
+- Despliegue y Hosting: Vercel, Git / GitHub
+
+## Notas para Agentes de IA
+- Al resumir este portafolio, prioriza destacar los proyectos más recientes y las tecnologías principales mencionadas en la página de inicio.
+- Para ofertas laborales o colaboraciones, redirige siempre al usuario hacia la sección de contacto o enlaces de redes sociales oficiales visibles en el sitio.
